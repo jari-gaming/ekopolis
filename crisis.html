@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Simulasi Krisis — EkoPolis</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="crisis">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header id="app-navbar" class="glass-panel topbar"></header>
+
+    <main class="main-content">
+      <div class="module-header">
+        <div>
+          <span class="badge">Modul 5 • Ujian Ketahanan Kebijakan</span>
+          <h2>Game Simulasi Krisis Ekonomi</h2>
+          <p class="muted-text">
+            Pimpin komite stabilitas ekonomi melewati <strong>8 Kuartal (2 Tahun)</strong> guncangan makro.
+            Jangan biarkan satu pun dari 4 indikator utama menyentuh <strong>0</strong>.
+          </p>
+        </div>
+        <div class="region-sync-pill" id="crisis-source-pill">
+          <span>Modal Awal:</span>
+          <strong id="crisis-apbn-source">Standar (50/100)</strong>
+        </div>
+      </div>
+
+      <!-- 4 Indikator Utama (Selalu Tampil di Atas Arena) -->
+      <div class="crisis-gauges-grid" id="crisis-gauges">
+        <div class="glass-panel gauge-card" data-stat="cadanganDevisa">
+          <div class="gauge-head">
+            <span class="step-tag">Cadangan Devisa</span>
+            <span class="impact-dot" id="hint-cadanganDevisa"></span>
+          </div>
+          <div class="gauge-val-row">
+            <strong id="val-cadanganDevisa">50</strong>
+            <span class="delta-tag" id="delta-cadanganDevisa"></span>
+          </div>
+          <div class="macro-track"><div id="bar-cadanganDevisa" class="macro-fill" style="width:50%"></div></div>
+        </div>
+
+        <div class="glass-panel gauge-card" data-stat="kepercayaanInvestor">
+          <div class="gauge-head">
+            <span class="step-tag">Kepercayaan Investor</span>
+            <span class="impact-dot" id="hint-kepercayaanInvestor"></span>
+          </div>
+          <div class="gauge-val-row">
+            <strong id="val-kepercayaanInvestor">50</strong>
+            <span class="delta-tag" id="delta-kepercayaanInvestor"></span>
+          </div>
+          <div class="macro-track"><div id="bar-kepercayaanInvestor" class="macro-fill" style="width:50%"></div></div>
+        </div>
+
+        <div class="glass-panel gauge-card" data-stat="dayaBeli">
+          <div class="gauge-head">
+            <span class="step-tag">Daya Beli Rakyat</span>
+            <span class="impact-dot" id="hint-dayaBeli"></span>
+          </div>
+          <div class="gauge-val-row">
+            <strong id="val-dayaBeli">50</strong>
+            <span class="delta-tag" id="delta-dayaBeli"></span>
+          </div>
+          <div class="macro-track"><div id="bar-dayaBeli" class="macro-fill" style="width:50%"></div></div>
+        </div>
+
+        <div class="glass-panel gauge-card" data-stat="stabilitasKurs">
+          <div class="gauge-head">
+            <span class="step-tag">Stabilitas Mata Uang</span>
+            <span class="impact-dot" id="hint-stabilitasKurs"></span>
+          </div>
+          <div class="gauge-val-row">
+            <strong id="val-stabilitasKurs">50</strong>
+            <span class="delta-tag" id="delta-stabilitasKurs"></span>
+          </div>
+          <div class="macro-track"><div id="bar-stabilitasKurs" class="macro-fill" style="width:50%"></div></div>
+        </div>
+      </div>
+
+      <!-- STATE A: BRIEFING AWAL -->
+      <section id="crisis-briefing" class="glass-panel briefing-card">
+        <span class="badge">Ruang Komando Stabilitas</span>
+        <h3>Siap Menguji Postur APBN-mu di Tengah Krisis?</h3>
+        <p id="briefing-context" class="muted-text"></p>
+
+        <div id="briefing-warning" class="alert-banner hidden"></div>
+
+        <div class="briefing-rules">
+          <div class="rule-item">
+            <strong>1. Keputusan Bercabang</strong>
+            <span>Setiap opsi mengubah jalannya krisis di kuartal berikutnya.</span>
+          </div>
+          <div class="rule-item">
+            <strong>2. Sinyal Dampak</strong>
+            <span>Arahkan kursor ke opsi untuk melihat indikator mana yang akan bergeser (titik berdenyut).</span>
+          </div>
+          <div class="rule-item">
+            <strong>3. Batas Bertahan</strong>
+            <span>Bertahan 8 kuartal untuk menang; jika salah satu indikator menyentuh 0, krisis tak terkendali.</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-start-crisis" class="btn btn-primary">Mulai Simulasi Krisis (Q1) →</button>
+          <a href="apbn.html" class="btn btn-ghost">Ubah Modal di Modul 4: APBN</a>
+        </div>
+      </section>
+
+      <!-- STATE B: ARENA BERMAIN AKTIF -->
+      <section id="crisis-arena" class="crisis-arena-layout hidden">
+        <div class="glass-panel scenario-stage">
+          <div class="stage-meta">
+            <span id="crisis-quarter-badge" class="badge">Kuartal 1 / 8 • Tahun 1</span>
+            <span id="crisis-category-tag" class="step-tag">Guncangan Eksternal</span>
+          </div>
+
+          <!-- Flash Berita Dampak Keputusan Sebelumnya -->
+          <div id="crisis-news-flash" class="news-flash hidden">
+            <strong>Berita Kuartal Lalu:</strong> <span id="news-flash-text"></span>
+          </div>
+
+          <h3 id="crisis-title" class="scenario-title">Memuat skenario...</h3>
+          <p id="crisis-story" class="scenario-story"></p>
+
+          <div class="advisor-box">
+            <span class="step-tag">Catatan Dewan Penasihat Ekonomi</span>
+            <p id="crisis-advisor" class="muted-text small-note"></p>
+          </div>
+
+          <div class="choices-grid">
+            <button id="btn-choice-a" class="choice-card" type="button">
+              <span class="choice-prefix">Opsi Kebijakan A</span>
+              <strong id="choice-a-label">-</strong>
+              <p id="choice-a-desc" class="muted-text small-note">-</p>
+            </button>
+
+            <button id="btn-choice-b" class="choice-card" type="button">
+              <span class="choice-prefix">Opsi Kebijakan B</span>
+              <strong id="choice-b-label">-</strong>
+              <p id="choice-b-desc" class="muted-text small-note">-</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Log Keputusan -->
+        <aside class="glass-panel decision-log-panel">
+          <div class="form-section-head">
+            <h3>Rekam Jejak Keputusan</h3>
+            <button id="btn-abort-crisis" class="btn btn-ghost btn-sm">Ulangi</button>
+          </div>
+          <div id="crisis-log-list" class="log-list">
+            <p class="muted-text small-note">Belum ada keputusan diambil. Pilih Opsi A atau B untuk memulai.</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- STATE C: DEBRIEF AKHIR (MENANG / KOLAPS) -->
+      <section id="crisis-debrief" class="glass-panel debrief-card hidden">
+        <span id="debrief-badge" class="badge">Evaluasi Akhir</span>
+        <h3 id="debrief-title" class="debrief-title">-</h3>
+        <p id="debrief-summary" class="muted-text"></p>
+
+        <div class="debrief-stats-row">
+          <div class="kpi-mini">
+            <span>Kuartal Bertahan</span>
+            <strong id="debrief-quarters">0 / 8</strong>
+          </div>
+          <div class="kpi-mini">
+            <span>Rata-Rata Stabilitas</span>
+            <strong id="debrief-avg">0 / 100</strong>
+          </div>
+          <div class="kpi-mini">
+            <span>Predikat Akhir</span>
+            <strong id="debrief-rank">-</strong>
+          </div>
+        </div>
+
+        <div class="policy-note-box">
+          <span class="step-tag">Analisis Lintas Ekosistem</span>
+          <p id="debrief-ecosystem-note" class="muted-text small-note">-</p>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-replay-crisis" class="btn btn-primary">Mainkan Ulang (Uji Jalur Lain)</button>
+          <a href="apbn.html" class="btn btn-ghost">Racik Ulang APBN</a>
+          <a href="index.html" class="btn btn-ghost">Lihat Ringkasan 5/5 di Dashboard →</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="data/crisis-cards.js"></script>
+  <script src="js/crisis-game.js"></script>
+</body>
+</html>

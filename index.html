@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EkoPolis — Dashboard Laboratorium Ekonomi & Kebijakan</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="dashboard">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header id="app-navbar" class="glass-panel topbar"></header>
+
+    <main class="main-content">
+      <!-- HERO & PROGRES -->
+      <section class="glass-panel hero-card">
+        <div class="hero-text">
+          <span class="badge">Ekosistem Simulasi Terhubung</span>
+          <h2>Dari Dompet Pribadi hingga Stabilitas Negara</h2>
+          <p>
+            Jelajahi bagaimana pandangan kebijakan, kondisi ekonomi daerah, dan keputusan anggaran
+            saling memengaruhi. Setiap hasil modul otomatis tersimpan dan menjadi modal bagi simulasi berikutnya.
+          </p>
+          <div class="action-row hero-actions">
+            <a id="btn-next-step" href="compass.html" class="btn btn-primary">Mulai dari Modul 1: Kompas →</a>
+            <a href="#ecosystem-report" class="btn btn-ghost">Lihat Rapor Kebijakan</a>
+          </div>
+        </div>
+
+        <div class="progress-box">
+          <div class="progress-header">
+            <span>Progres Ekosistem</span>
+            <strong id="progress-text">0 / 5 Modul</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+          </div>
+          <p id="progress-hint" class="muted-text small-note">Selesaikan 5 modul untuk membuka analisis penuh.</p>
+          <button id="btn-reset-state" class="btn btn-danger-ghost">Reset Semua Data</button>
+        </div>
+      </section>
+
+      <!-- RINGKASAN 5 MODUL -->
+      <section class="summary-grid" aria-label="Ringkasan Modul">
+        <a href="compass.html" class="glass-panel stat-card">
+          <div class="card-top">
+            <span class="step-tag">Modul 1</span>
+            <span id="status-compass" class="status-dot"></span>
+          </div>
+          <h3>Kompas Kebijakan</h3>
+          <p class="stat-value" id="dash-profile">Belum Diuji</p>
+          <p class="stat-sub" id="dash-profile-sub">Sumbu X: 0 | Sumbu Y: 0</p>
+        </a>
+
+        <a href="heatmap.html" class="glass-panel stat-card">
+          <div class="card-top">
+            <span class="step-tag">Modul 2</span>
+            <span id="status-heatmap" class="status-dot"></span>
+          </div>
+          <h3>Wilayah Domisili</h3>
+          <p class="stat-value" id="dash-region">Sulawesi Selatan</p>
+          <p class="stat-sub" id="dash-region-sub">UMP: Rp3.657.527 • Inflasi: 2,8%</p>
+        </a>
+
+        <a href="calculator.html" class="glass-panel stat-card">
+          <div class="card-top">
+            <span class="step-tag">Modul 3</span>
+            <span id="status-calculator" class="status-dot"></span>
+          </div>
+          <h3>Dampak Fiskal Pribadi</h3>
+          <p class="stat-value" id="dash-impact">Rp0 / bln</p>
+          <p class="stat-sub" id="dash-impact-sub">Belum ada simulasi pajak & belanja</p>
+        </a>
+
+        <a href="apbn.html" class="glass-panel stat-card">
+          <div class="card-top">
+            <span class="step-tag">Modul 4</span>
+            <span id="status-apbn" class="status-dot"></span>
+          </div>
+          <h3>Postur APBN</h3>
+          <p class="stat-value" id="dash-apbn">Seimbang (0%)</p>
+          <p class="stat-sub" id="dash-apbn-sub">Cadangan: 50 • Investor: 50</p>
+        </a>
+
+        <a href="crisis.html" class="glass-panel stat-card">
+          <div class="card-top">
+            <span class="step-tag">Modul 5</span>
+            <span id="status-crisis" class="status-dot"></span>
+          </div>
+          <h3>Ketahanan Krisis</h3>
+          <p class="stat-value" id="dash-crisis">Belum Dimainkan</p>
+          <p class="stat-sub" id="dash-crisis-sub">Rekor bertahan: 0 kuartal</p>
+        </a>
+      </section>
+
+      <!-- RAPOR EKOSISTEM TERPADU (EXECUTIVE BRIEF) -->
+      <section id="ecosystem-report" class="glass-panel report-panel">
+        <div class="report-header">
+          <div>
+            <span id="report-badge" class="badge">Rapor Kebijakan Terpadu</span>
+            <h2>Ringkasan Profil Ekonomi-Politik EkoPolis</h2>
+            <p id="report-timestamp" class="muted-text small-note">Disinkronkan otomatis dari sesi lokal browser</p>
+          </div>
+          <div class="report-actions no-print">
+            <button id="btn-copy-report" type="button" class="btn btn-ghost btn-sm">Salin Ringkasan</button>
+            <button id="btn-export-json" type="button" class="btn btn-ghost btn-sm">Unduh JSON</button>
+            <button id="btn-print-report" type="button" class="btn btn-primary btn-sm">Cetak / Simpan PDF</button>
+          </div>
+        </div>
+
+        <div id="report-narrative" class="report-narrative"></div>
+
+        <div id="report-highlights" class="report-highlights"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

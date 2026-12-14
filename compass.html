@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kompas Kebijakan — EkoPolis</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="compass">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header id="app-navbar" class="glass-panel topbar"></header>
+
+    <main class="main-content">
+      <div class="module-header">
+        <div>
+          <span class="badge">Modul 1 • Profil Ideologi</span>
+          <h2>Kompas Kebijakan & Kecocokan Isu</h2>
+          <p class="muted-text">
+            Jawab 12 studi kasus ekonomi-politik untuk memetakan kecenderunganmu pada sumbu
+            <strong>Intervensi vs Pasar Bebas</strong> serta <strong>Desentralisasi vs Sentralisasi</strong>.
+          </p>
+        </div>
+        <button id="btn-compass-restart" class="btn btn-ghost hidden">Ulangi Tes</button>
+      </div>
+
+      <div id="compass-quiz-panel" class="glass-panel quiz-card">
+        <div class="quiz-meta">
+          <span id="quiz-category" class="step-tag">Fiskal</span>
+          <span id="quiz-counter" class="step-tag">Pertanyaan 1 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div id="quiz-progress-fill" class="progress-fill" style="width: 8%;"></div>
+        </div>
+
+        <h3 id="quiz-question" class="quiz-question">Memuat pertanyaan...</h3>
+        <p id="quiz-context" class="quiz-context"></p>
+
+        <div id="quiz-options" class="likert-grid">
+          <button class="likert-btn" data-val="-2">Sangat Tidak Setuju</button>
+          <button class="likert-btn" data-val="-1">Tidak Setuju</button>
+          <button class="likert-btn" data-val="0">Netral</button>
+          <button class="likert-btn" data-val="1">Setuju</button>
+          <button class="likert-btn" data-val="2">Sangat Setuju</button>
+        </div>
+
+        <div class="quiz-nav">
+          <button id="btn-quiz-prev" class="btn btn-ghost" disabled>Sebelumnya</button>
+          <span class="muted-text small-note">Pilih sikapmu untuk melanjutkan</span>
+        </div>
+      </div>
+
+      <div id="compass-result-panel" class="compass-result-grid hidden">
+        <div class="glass-panel canvas-card">
+          <h3>Peta Koordinat Kebijakan</h3>
+          <canvas id="compass-canvas" width="380" height="380"></canvas>
+          <div class="coord-pills">
+            <span class="coord-pill" id="res-x-label">Ekonomi (X): 0</span>
+            <span class="coord-pill" id="res-y-label">Tata Kelola (Y): 0</span>
+          </div>
+        </div>
+
+        <div class="glass-panel profile-detail-card">
+          <span class="badge">Hasil Profil Tersimpan</span>
+          <h3 id="res-archetype" class="archetype-title">-</h3>
+          <p id="res-description" class="muted-text"></p>
+
+          <div class="traits-box">
+            <h4>Implikasi terhadap Modul Berikutnya:</h4>
+            <ul id="res-traits" class="traits-list"></ul>
+          </div>
+
+          <div class="action-row">
+            <a href="heatmap.html" class="btn btn-primary">Lanjut ke Modul 2: Peta Regional →</a>
+            <a href="index.html" class="btn btn-ghost">Lihat Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="data/compass-data.js"></script>
+  <script src="js/compass.js"></script>
+</body>
+</html>

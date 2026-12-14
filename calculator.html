@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Fiskal Pribadi — EkoPolis</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="calculator">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header id="app-navbar" class="glass-panel topbar"></header>
+
+    <main class="main-content">
+      <div class="module-header">
+        <div>
+          <span class="badge">Modul 3 • Skala Mikro Individu</span>
+          <h2>Kalkulator Dampak Kebijakan Fiskal</h2>
+          <p class="muted-text">
+            Hitung bagaimana perubahan PPN, lapisan PPh 21, subsidi energi, dan inflasi daerah
+            memengaruhi sisa arus kas bulananmu.
+          </p>
+        </div>
+        <div class="region-sync-pill" id="calc-region-banner">
+          <span>Acuan Wilayah:</span>
+          <strong id="calc-region-name">Sulawesi Selatan</strong>
+          <span class="muted-text" id="calc-region-meta">(UMP Rp3.657.527 • Inflasi 2,8%)</span>
+        </div>
+      </div>
+
+      <div class="glass-panel preset-bar">
+        <span class="step-tag">Pilih Skenario Cepat:</span>
+        <div id="calc-presets" class="preset-chips"></div>
+      </div>
+
+      <div class="calc-layout">
+        <div class="glass-panel calc-form-panel">
+          <div class="form-section-head">
+            <h3>1. Profil Pendapatan & Belanja Bulanan</h3>
+            <button id="btn-use-ump" type="button" class="btn btn-ghost btn-sm">
+              Isi Sesuai UMP Wilayah
+            </button>
+          </div>
+
+          <div class="input-grid">
+            <label class="field-group">
+              <span>Penghasilan Bruto / Bulan (Rp)</span>
+              <input type="number" id="inp-gaji" class="glass-input" min="0" step="100000" value="5500000" />
+            </label>
+
+            <label class="field-group">
+              <span>Status PTKP (Pajak Penghasilan)</span>
+              <select id="inp-ptkp" class="glass-select"></select>
+            </label>
+
+            <label class="field-group">
+              <span>Belanja Kena PPN (Ritel, Digital, Jasa)</span>
+              <input type="number" id="inp-belanja-ppn" class="glass-input" min="0" step="50000" value="2000000" />
+            </label>
+
+            <label class="field-group">
+              <span>Kebutuhan Pokok Bebas PPN (Pangan)</span>
+              <input type="number" id="inp-belanja-pokok" class="glass-input" min="0" step="50000" value="1200000" />
+            </label>
+
+            <label class="field-group">
+              <span>Transportasi & Energi (BBM / Listrik)</span>
+              <input type="number" id="inp-energi" class="glass-input" min="0" step="50000" value="650000" />
+            </label>
+
+            <label class="field-group">
+              <span>Cicilan / KPR Berbunga Mengambang</span>
+              <input type="number" id="inp-cicilan" class="glass-input" min="0" step="100000" value="0" />
+            </label>
+          </div>
+
+          <hr class="glass-divider" />
+
+          <div class="form-section-head">
+            <h3>2. Parameter Kebijakan Fiskal & Moneter</h3>
+            <span class="muted-text small-note">Geser tuas untuk simulasi kustom</span>
+          </div>
+
+          <div class="slider-stack">
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Tarif PPN Baru <small class="muted-text">(Basis awal: 11%)</small></span>
+                <strong id="lbl-ppn">12%</strong>
+              </div>
+              <input type="range" id="rng-ppn" class="glass-range" min="8" max="15" step="0.5" value="12" />
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Penyesuaian Harga BBM / Subsidi Energi</span>
+                <strong id="lbl-energi">0%</strong>
+              </div>
+              <input type="range" id="rng-energi" class="glass-range" min="-15" max="35" step="5" value="0" />
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Perubahan Suku Bunga Acuan (Dampak Cicilan)</span>
+                <strong id="lbl-bunga">0%</strong>
+              </div>
+              <input type="range" id="rng-bunga" class="glass-range" min="-2" max="4" step="0.25" value="0" />
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-label-row">
+                <span>Tambahan/Pengurangan Insentif PTKP</span>
+                <strong id="lbl-ptkp-shift">0%</strong>
+              </div>
+              <input type="range" id="rng-ptkp-shift" class="glass-range" min="-10" max="20" step="5" value="0" />
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-output-col">
+          <div class="glass-panel impact-hero-card">
+            <div class="card-top">
+              <span class="step-tag">Estimasi Perubahan Beban Bulanan</span>
+              <span id="calc-status-badge" class="impact-pill warn">Beban Naik</span>
+            </div>
+            <div id="calc-delta-month" class="impact-big-number">+Rp0</div>
+            <p id="calc-delta-year" class="muted-text small-note">Setara +Rp0 per tahun</p>
+
+            <div class="kpi-mini-grid">
+              <div class="kpi-mini">
+                <span>Rasio Gaji vs UMP</span>
+                <strong id="calc-ump-ratio">-</strong>
+              </div>
+              <div class="kpi-mini">
+                <span>Sisa Kas / Tabungan</span>
+                <strong id="calc-sisa-kas">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel breakdown-card">
+            <h3>Rincian Dampak per Komponen</h3>
+            <div id="calc-breakdown-list" class="breakdown-list"></div>
+
+            <div class="policy-note-box">
+              <span class="step-tag">Catatan Analisis Daya Beli</span>
+              <p id="calc-insight-text" class="muted-text small-note">-</p>
+            </div>
+
+            <div class="action-row">
+              <button id="btn-save-fiscal" class="btn btn-primary full-width">
+                Simpan Skenario ke Dashboard & Riwayat
+              </button>
+              <a href="apbn.html" class="btn btn-ghost full-width">
+                Lanjut ke Modul 4: Simulator APBN →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel saved-scenarios-panel">
+        <div class="compare-header">
+          <div>
+            <h3>Skenario Fiskal Tersimpan</h3>
+            <p class="muted-text small-note">Bandingkan hingga 4 simulasi kebijakan yang pernah kamu uji tanpa database.</p>
+          </div>
+          <button id="btn-clear-scenarios" class="btn btn-danger-ghost btn-sm">Bersihkan Riwayat</button>
+        </div>
+        <div id="saved-scenarios-grid" class="saved-scenarios-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="data/tax-rules.js"></script>
+  <script src="js/calculator.js"></script>
+</body>
+</html>

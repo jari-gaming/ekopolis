@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Indikator Regional — EkoPolis</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="heatmap">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header id="app-navbar" class="glass-panel topbar"></header>
+
+    <main class="main-content">
+      <div class="module-header">
+        <div>
+          <span class="badge">Modul 2 • Konteks Wilayah</span>
+          <h2>Peta Indikator Ekonomi Regional</h2>
+          <p class="muted-text">
+            Eksplorasi disparitas ekonomi antarprovinsi dan tetapkan <strong>Wilayah Domisili</strong> sebagai acuan
+            UMP serta inflasi pada Kalkulator Fiskal.
+          </p>
+        </div>
+        <div class="metric-switcher" id="metric-switcher">
+          <button class="metric-btn active" data-metric="ump">UMP</button>
+          <button class="metric-btn" data-metric="inflasi">Inflasi</button>
+          <button class="metric-btn" data-metric="pengangguran">Pengangguran</button>
+          <button class="metric-btn" data-metric="pertumbuhan">Pertumbuhan</button>
+        </div>
+      </div>
+
+      <div class="heatmap-layout">
+        <div class="glass-panel map-panel">
+          <div class="map-header">
+            <h3 id="map-metric-title">Sebaran Upah Minimum Provinsi (UMP)</h3>
+            <div class="legend-wrap">
+              <span id="legend-min">Min</span>
+              <div id="legend-bar" class="legend-bar"></div>
+              <span id="legend-max">Max</span>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <svg id="indonesia-svg" viewBox="0 0 880 340" role="img" aria-label="Peta Indikator Ekonomi Provinsi Indonesia"></svg>
+          </div>
+          <p class="muted-text small-note">Klik salah satu blok provinsi untuk melihat rincian indikator dan menetapkannya sebagai wilayah domisili.</p>
+        </div>
+
+        <aside class="glass-panel region-detail-panel">
+          <div class="card-top">
+            <span id="detail-region-code" class="step-tag">ID-SN</span>
+            <span id="detail-domicile-badge" class="domicile-pill hidden">Domisili Aktif</span>
+          </div>
+          <h3 id="detail-region-name" class="region-title">Sulawesi Selatan</h3>
+          <p id="detail-region-desc" class="muted-text small-note"></p>
+
+          <div class="kpi-mini-grid">
+            <div class="kpi-mini">
+              <span>UMP</span>
+              <strong id="detail-ump">-</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Inflasi (YoY)</span>
+              <strong id="detail-inflasi">-</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Pengangguran</span>
+              <strong id="detail-pengangguran">-</strong>
+            </div>
+            <div class="kpi-mini">
+              <span>Pertumbuhan</span>
+              <strong id="detail-pertumbuhan">-</strong>
+            </div>
+          </div>
+
+          <div class="commodity-box">
+            <span class="step-tag">Komoditas & Sektor Utama</span>
+            <p id="detail-komoditas">-</p>
+          </div>
+
+          <button id="btn-set-domicile" class="btn btn-primary full-width">
+            Jadikan Wilayah Domisili Saya
+          </button>
+          <a href="calculator.html" class="btn btn-ghost full-width">
+            Lanjut ke Modul 3: Kalkulator Fiskal →
+          </a>
+        </aside>
+      </div>
+
+      <div class="glass-panel compare-panel">
+        <div class="compare-header">
+          <div>
+            <h3>Bandingkan Dua Wilayah</h3>
+            <p class="muted-text small-note">Analisis selisih biaya hidup, upah, dan daya saing ekonomi antarprovinsi.</p>
+          </div>
+          <div class="compare-selects">
+            <select id="compare-a" class="glass-select" aria-label="Provinsi A"></select>
+            <span class="vs-tag">VS</span>
+            <select id="compare-b" class="glass-select" aria-label="Provinsi B"></select>
+          </div>
+        </div>
+        <div id="compare-body" class="compare-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="data/regions-data.js"></script>
+  <script src="js/heatmap.js"></script>
+</body>
+</html>

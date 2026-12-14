@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulator APBN — EkoPolis</title>
+  <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body data-page="apbn">
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <div class="app-shell">
+    <header id="app-navbar" class="glass-panel topbar"></header>
+
+    <main class="main-content">
+      <div class="module-header">
+        <div>
+          <span class="badge">Modul 4 • Skala Makro Pembuat Kebijakan</span>
+          <h2>Simulator Menteri Keuangan (APBN)</h2>
+          <p class="muted-text">
+            Alokasikan belanja negara dari proyeksi pendapatan <strong>Rp3.000 Triliun</strong>.
+            Jaga amanat pendidikan minimal <strong>20%</strong> dan batas defisit UU maksimal <strong>-3,0% PDB</strong>.
+          </p>
+        </div>
+        <div class="region-sync-pill" id="apbn-profile-pill">
+          <span>Profil Kompas:</span>
+          <strong id="apbn-profile-name">Belum Diuji</strong>
+        </div>
+      </div>
+
+      <!-- Preset Strategi Fiskal -->
+      <div class="glass-panel preset-bar">
+        <span class="step-tag">Preset Postur APBN:</span>
+        <div id="apbn-presets" class="preset-chips"></div>
+      </div>
+
+      <!-- Pita Indikator Ringkasan Fiskal -->
+      <div class="apbn-kpi-strip">
+        <div class="glass-panel apbn-kpi-card">
+          <span class="step-tag">Target Pendapatan Negara</span>
+          <strong id="kpi-pendapatan">Rp3.000 T</strong>
+          <span class="muted-text small-note">Basis PDB Nasional: Rp22.000 T</span>
+        </div>
+        <div class="glass-panel apbn-kpi-card">
+          <span class="step-tag">Total Belanja Negara</span>
+          <strong id="kpi-belanja">Rp3.440 T</strong>
+          <span id="kpi-belanja-note" class="muted-text small-note">6 sektor prioritas</span>
+        </div>
+        <div class="glass-panel apbn-kpi-card">
+          <span class="step-tag">Keseimbangan (Surplus / Defisit)</span>
+          <strong id="kpi-balance">-Rp440 T (-2,0% PDB)</strong>
+          <span id="kpi-fiscal-rule" class="rule-pill ok">✓ Aman (Batas UU -3,0%)</span>
+        </div>
+      </div>
+
+      <!-- Peringatan Aturan Konstitusi & Fiskal -->
+      <div id="apbn-alerts" class="alert-stack hidden"></div>
+
+      <!-- Area Utama 2 Kolom -->
+      <div class="apbn-layout">
+        <!-- Kolom Kiri: Slider 6 Sektor Belanja -->
+        <div class="glass-panel apbn-sliders-panel">
+          <div class="form-section-head">
+            <h3>Alokasi Belanja per Sektor</h3>
+            <button id="btn-apbn-reset" type="button" class="btn btn-ghost btn-sm">Reset ke Baseline</button>
+          </div>
+          <div id="sector-sliders-list" class="sector-list"></div>
+        </div>
+
+        <!-- Kolom Kanan: Chart.js + 4 Modal Krisis + Konsistensi Ideologi -->
+        <div class="apbn-side-col">
+          <!-- Grafik Donat Chart.js -->
+          <div class="glass-panel chart-card">
+            <div class="form-section-head">
+              <h3>Proporsi Belanja Negara</h3>
+              <span id="chart-center-label" class="step-tag">100% Terdistribusi</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="apbn-chart"></canvas>
+            </div>
+          </div>
+
+          <!-- 4 Indikator Makro (Modal Awal Modul 5) -->
+          <div class="glass-panel macro-card">
+            <div class="form-section-head">
+              <h3>4 Indikator Ketahanan Makro</h3>
+              <span class="muted-text small-note">Modal awal Modul 5</span>
+            </div>
+            <div id="macro-meters" class="macro-meters"></div>
+          </div>
+
+          <!-- Cek Konsistensi Ideologi (Integrasi Modul 1) -->
+          <div class="glass-panel alignment-card">
+            <div class="card-top">
+              <span class="step-tag">Konsistensi vs Kompas Kebijakan</span>
+              <strong id="alignment-score" class="alignment-badge">-</strong>
+            </div>
+            <p id="alignment-feedback" class="muted-text small-note">-</p>
+
+            <div class="action-row">
+              <button id="btn-save-apbn" class="btn btn-primary full-width">
+                Sahkan Postur APBN & Kunci Modal Krisis
+              </button>
+              <a href="crisis.html" class="btn btn-ghost full-width">
+                Lanjut ke Modul 5: Game Simulasi Krisis →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="data/apbn-config.js"></script>
+  <script src="js/apbn-simulator.js"></script>
+</body>
+</html>
