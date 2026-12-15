@@ -188,7 +188,11 @@ document.addEventListener("DOMContentLoaded", () => {
       await navigator.clipboard.writeText(plainTextSummary);
       if (window.EkoToast) window.EkoToast("Ringkasan rapor berhasil disalin ke clipboard!");
     } catch {
-      alert("Gagal menyalin otomatis. Silakan gunakan tombol Unduh JSON atau Cetak PDF.");
+      await EkoModal.alert({
+        title: "Gagal Menyalin Otomatis",
+        message: "Browser membatasi akses clipboard. Silakan gunakan tombol Unduh JSON atau Cetak / Simpan PDF.",
+        variant: "warning"
+      });
     }
   });
 
@@ -215,8 +219,16 @@ document.addEventListener("DOMContentLoaded", () => {
     window.print();
   });
 
-  btnReset.addEventListener("click", () => {
-    if (confirm("Reset seluruh progres dan data simulasi EkoPolis?")) {
+  btnReset.addEventListener("click", async () => {
+    const confirmed = await EkoModal.confirm({
+      title: "Reset Semua Data Simulasi?",
+      message: "Seluruh hasil Kompas Kebijakan, wilayah domisili, riwayat fiskal, postur APBN, dan rekor Krisis akan dihapus permanen dari browser ini.",
+      confirmText: "Ya, Reset Semua",
+      cancelText: "Batal",
+      variant: "danger"
+    });
+
+    if (confirmed) {
       localStorage.removeItem("ekopolis_fiscal_scenarios_v1");
       EkoState.reset();
       if (window.EkoToast) window.EkoToast("Seluruh data simulasi telah direset.");

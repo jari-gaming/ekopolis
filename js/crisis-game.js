@@ -300,9 +300,18 @@ document.addEventListener("DOMContentLoaded", () => {
   // Event Listeners
   btnStart.addEventListener("click", startNewRun);
   btnReplay.addEventListener("click", startNewRun);
-  btnAbort.addEventListener("click", () => {
-    if (confirm("Ulangi simulasi krisis dari Kuartal 1?")) {
+  btnAbort.addEventListener("click", async () => {
+    const confirmed = await EkoModal.confirm({
+      title: "Ulangi Simulasi Krisis?",
+      message: "Progres kuartal dan rekam jejak keputusan saat ini akan dihapus, lalu simulasi dimulai kembali dari Kuartal 1.",
+      confirmText: "Ya, Mulai Ulang",
+      cancelText: "Lanjut Main",
+      variant: "warning"
+    });
+
+    if (confirmed) {
       startNewRun();
+      if (window.EkoToast) window.EkoToast("Simulasi krisis dimulai ulang dari Kuartal 1.");
     }
   });
 

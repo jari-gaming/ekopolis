@@ -1,0 +1,302 @@
+/* css/home.css — Styling Khusus Halaman Beranda (Landing Page) EkoPolis */
+
+.btn-lg {
+  padding: 12px 20px;
+  font-size: 0.92rem;
+}
+
+/* 1. Hero Section */
+.home-hero {
+  padding: clamp(22px, 3.6vw, 40px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(20px, 3.5vw, 36px);
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.home-headline {
+  font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin-bottom: 14px;
+}
+
+.home-headline span {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-lead {
+  color: var(--text-muted);
+  font-size: clamp(0.92rem, 1.5vw, 1.02rem);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+.home-cta-row {
+  margin-top: 22px;
+}
+
+.home-trust-row {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Kartu Pratinjau Sesi Live */
+.home-preview-card {
+  background: var(--surface-subtle);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.preview-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-primary);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.preview-pill.complete {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--accent-success);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.preview-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preview-mini-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.preview-mini-item {
+  background: var(--surface-pill);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.preview-mini-item span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.preview-mini-item strong {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preview-anchor-link {
+  text-align: center;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  padding-top: 4px;
+  transition: var(--transition);
+}
+
+.preview-anchor-link:hover {
+  filter: brightness(1.15);
+}
+
+/* 2. Pita Skala Dataset */
+.home-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.metric-tile {
+  padding: 18px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-tile strong {
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 800;
+  color: var(--accent-primary);
+  line-height: 1.2;
+}
+
+.metric-tile span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* 3. Section Heading & Alur 5 Modul */
+.home-section {
+  margin-bottom: 34px;
+}
+
+.section-heading {
+  margin-bottom: 18px;
+  max-width: 660px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+  margin-bottom: 6px;
+}
+
+.journey-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.journey-card {
+  text-decoration: none;
+  color: inherit;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: var(--transition);
+}
+
+.journey-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--accent-primary);
+  transform: translateY(-4px);
+}
+
+.journey-card--wide {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(129, 140, 248, 0.08));
+}
+
+[data-theme="light"] .journey-card--wide {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.07), rgba(79, 70, 229, 0.07));
+}
+
+.journey-num {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.journey-card h3 {
+  font-size: 1.12rem;
+}
+
+.journey-link-hint {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+
+.journey-link-hint span {
+  color: var(--text-muted);
+}
+
+.journey-link-hint strong {
+  color: var(--accent-primary);
+  white-space: nowrap;
+}
+
+/* 4. Fitur / Keunggulan */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.feature-card {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--glass-border);
+}
+
+/* 5. Bottom CTA Banner */
+.home-cta-banner {
+  padding: clamp(22px, 3vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.11), rgba(129, 140, 248, 0.11));
+}
+
+.home-cta-banner h2 {
+  font-size: clamp(1.22rem, 2.3vw, 1.55rem);
+  margin-bottom: 4px;
+}
+
+/* Responsif */
+@media (max-width: 920px) {
+  .home-hero,
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-metrics-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .journey-grid,
+  .preview-mini-list {
+    grid-template-columns: 1fr;
+  }
+
+  .home-cta-row .btn,
+  .home-cta-banner .action-row,
+  .home-cta-banner .btn {
+    width: 100%;
+  }
+}

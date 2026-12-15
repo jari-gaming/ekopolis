@@ -40,17 +40,104 @@ window.EkoToast = (message) => {
   }, 2600);
 };
 
+// Helper Custom Modal Global (Pengganti confirm() & alert() bawaan browser)
+window.EkoModal = (() => {
+  function open({
+    title = "Konfirmasi",
+    message = "",
+    confirmText = "Ya, Lanjutkan",
+    cancelText = "Batal",
+    variant = "info", // "info" | "warning" | "danger"
+    showCancel = true
+  }) {
+    return new Promise((resolve) => {
+      const existing = document.getElementById("eko-modal-backdrop");
+      if (existing) existing.remove();
+
+      const icons = {
+        danger: "⚠️",
+        warning: "🔄",
+        info: "ℹ️"
+      };
+
+      const backdrop = document.createElement("div");
+      backdrop.id = "eko-modal-backdrop";
+      backdrop.className = "eko-modal-backdrop";
+      backdrop.setAttribute("role", "dialog");
+      backdrop.setAttribute("aria-modal", "true");
+
+      const confirmBtnClass = variant === "danger" ? "btn-danger-solid" : "btn-primary";
+
+      backdrop.innerHTML = `
+        <div class="glass-panel eko-modal eko-modal--${variant}">
+          <div class="eko-modal-header">
+            <div class="eko-modal-icon" aria-hidden="true">${icons[variant] || icons.info}</div>
+            <h3 class="eko-modal-title"></h3>
+          </div>
+          <p class="eko-modal-msg"></p>
+          <div class="eko-modal-actions">
+            ${showCancel ? `<button type="button" class="btn btn-ghost" data-modal-action="cancel"></button>` : ""}
+            <button type="button" class="btn ${confirmBtnClass}" data-modal-action="confirm"></button>
+          </div>
+        </div>
+      `;
+
+      // Isi teks via textContent agar aman dari injeksi HTML
+      backdrop.querySelector(".eko-modal-title").textContent = title;
+      backdrop.querySelector(".eko-modal-msg").textContent = message;
+
+      const btnConfirm = backdrop.querySelector('[data-modal-action="confirm"]');
+      const btnCancel = backdrop.querySelector('[data-modal-action="cancel"]');
+      btnConfirm.textContent = confirmText;
+      if (btnCancel) btnCancel.textContent = cancelText;
+
+      document.body.appendChild(backdrop);
+
+      requestAnimationFrame(() => backdrop.classList.add("open"));
+      btnConfirm.focus();
+
+      function close(result) {
+        document.removeEventListener("keydown", onKeyDown);
+        backdrop.classList.remove("open");
+        setTimeout(() => backdrop.remove(), 200);
+        resolve(result);
+      }
+
+      function onKeyDown(e) {
+        if (e.key === "Escape") close(false);
+      }
+
+      btnConfirm.addEventListener("click", () => close(true));
+      if (btnCancel) btnCancel.addEventListener("click", () => close(false));
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) close(false);
+      });
+      document.addEventListener("keydown", onKeyDown);
+    });
+  }
+
+  return {
+    confirm(options) {
+      return open({ showCancel: true, ...options });
+    },
+    alert(options) {
+      return open({ showCancel: false, confirmText: "Mengerti", ...options });
+    }
+  };
+})();
+
 document.addEventListener("DOMContentLoaded", () => {
   const navContainer = document.getElementById("app-navbar");
   const currentPage = document.body.dataset.page || "dashboard";
 
   const NAV_ITEMS = [
-    { id: "dashboard", label: "Dashboard", href: "index.html" },
-    { id: "compass", label: "1. Kompas", href: "compass.html" },
-    { id: "heatmap", label: "2. Peta Regional", href: "heatmap.html" },
-    { id: "calculator", label: "3. Fiskal", href: "calculator.html" },
-    { id: "apbn", label: "4. APBN", href: "apbn.html" },
-    { id: "crisis", label: "5. Krisis", href: "crisis.html" }
+  { id: "home", label: "Beranda", href: "index.html" },
+  { id: "dashboard", label: "Dashboard", href: "dashboard.html" },
+  { id: "compass", label: "1. Kompas", href: "compass.html" },
+  { id: "heatmap", label: "2. Peta", href: "heatmap.html" },
+  { id: "calculator", label: "3. Fiskal", href: "calculator.html" },
+  { id: "apbn", label: "4. APBN", href: "apbn.html" },
+  { id: "crisis", label: "5. Krisis", href: "crisis.html" }
   ];
 
   function renderThemeButtonContent(theme) {
@@ -159,7 +246,8 @@ document.addEventListener("DOMContentLoaded", () => {
         </p>
       </div>
       <div class="footer-links">
-        <a href="index.html">Dashboard</a>
+        <a href="index.html">Beranda</a>
+        <a href="dashboard.html">Dashboard</a>
         <a href="compass.html">Kompas</a>
         <a href="heatmap.html">Peta</a>
         <a href="calculator.html">Fiskal</a>

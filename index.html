@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EkoPolis — Dashboard Laboratorium Ekonomi & Kebijakan</title>
+  <title>EkoPolis — Laboratorium Interaktif Ekonomi & Kebijakan Publik</title>
   <script>document.documentElement.setAttribute("data-theme", localStorage.getItem("ekopolis_theme_v1") || "dark");</script>
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/home.css" />
 </head>
-<body data-page="dashboard">
+<body data-page="home">
   <div class="bg-orb orb-1"></div>
   <div class="bg-orb orb-2"></div>
 
@@ -16,111 +17,237 @@
     <header id="app-navbar" class="glass-panel topbar"></header>
 
     <main class="main-content">
-      <!-- HERO & PROGRES -->
-      <section class="glass-panel hero-card">
-        <div class="hero-text">
-          <span class="badge">Ekosistem Simulasi Terhubung</span>
-          <h2>Dari Dompet Pribadi hingga Stabilitas Negara</h2>
-          <p>
-            Jelajahi bagaimana pandangan kebijakan, kondisi ekonomi daerah, dan keputusan anggaran
-            saling memengaruhi. Setiap hasil modul otomatis tersimpan dan menjadi modal bagi simulasi berikutnya.
+      <!-- 1. HERO LANDING -->
+      <section class="glass-panel home-hero">
+        <div class="home-hero-copy">
+          <span class="badge">Laboratorium Simulasi Ekonomi & Politik</span>
+          <h1 class="home-headline">
+            Uji Kebijakan Publik dari <span>Dompet Pribadi</span> hingga <span>Stabilitas Negara</span>
+          </h1>
+          <p class="home-lead">
+            EkoPolis merangkai 5 simulasi interaktif dalam satu ekosistem terhubung. Petakan sikap
+            kebijakanmu, pilih kondisi ekonomi provinsi, hitung dampak pajak pribadi, racik postur APBN,
+            lalu uji ketahanannya menghadapi 3 tahun krisis makro.
           </p>
-          <div class="action-row hero-actions">
-            <a id="btn-next-step" href="compass.html" class="btn btn-primary">Mulai dari Modul 1: Kompas →</a>
-            <a href="#ecosystem-report" class="btn btn-ghost">Lihat Rapor Kebijakan</a>
+
+          <div class="action-row home-cta-row">
+            <a id="home-primary-cta" href="compass.html" class="btn btn-primary btn-lg">
+              Mulai Simulasi (Modul 1) →
+            </a>
+            <a href="dashboard.html" class="btn btn-ghost btn-lg">
+              Buka Dashboard & Rapor
+            </a>
+          </div>
+
+          <div class="home-trust-row">
+            <span>✓ Tanpa akun & database</span>
+            <span>✓ Data tersimpan lokal di browser</span>
+            <span>✓ Mode Gelap & Terang</span>
           </div>
         </div>
 
-        <div class="progress-box">
-          <div class="progress-header">
-            <span>Progres Ekosistem</span>
-            <strong id="progress-text">0 / 5 Modul</strong>
+        <!-- Kartu Pratinjau Sesi Live -->
+        <aside class="home-preview-card">
+          <div class="card-top">
+            <span class="step-tag">Status Sesi Kamu</span>
+            <span id="home-status-pill" class="preview-pill">Siap Dimulai</span>
           </div>
-          <div class="progress-track">
-            <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+
+          <div class="preview-progress-wrap">
+            <div class="progress-header">
+              <span>Progres Ekosistem</span>
+              <strong id="home-preview-progress">0 / 5 Modul</strong>
+            </div>
+            <div class="progress-track">
+              <div id="home-preview-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
           </div>
-          <p id="progress-hint" class="muted-text small-note">Selesaikan 5 modul untuk membuka analisis penuh.</p>
-          <button id="btn-reset-state" class="btn btn-danger-ghost">Reset Semua Data</button>
+
+          <div class="preview-mini-list">
+            <div class="preview-mini-item">
+              <span>Profil Ideologi</span>
+              <strong id="home-preview-profile">Belum Diuji</strong>
+            </div>
+            <div class="preview-mini-item">
+              <span>Wilayah Acuan</span>
+              <strong id="home-preview-region">Sulawesi Selatan</strong>
+            </div>
+            <div class="preview-mini-item">
+              <span>Postur APBN</span>
+              <strong id="home-preview-apbn">Seimbang (0%)</strong>
+            </div>
+            <div class="preview-mini-item">
+              <span>Rekor Krisis</span>
+              <strong id="home-preview-crisis">Belum Dimainkan</strong>
+            </div>
+          </div>
+
+          <a href="#alur-ekosistem" class="preview-anchor-link">
+            Pelajari alur 5 modul di bawah ↓
+          </a>
+        </aside>
+      </section>
+
+      <!-- 2. PITA SKALA DATASET -->
+      <section class="home-metrics-strip" aria-label="Cakupan Simulasi EkoPolis">
+        <div class="glass-panel metric-tile">
+          <strong>20</strong>
+          <span>Studi Kasus Kebijakan</span>
+        </div>
+        <div class="glass-panel metric-tile">
+          <strong>29</strong>
+          <span>Provinsi Nusantara</span>
+        </div>
+        <div class="glass-panel metric-tile">
+          <strong>8 Sektor</strong>
+          <span>Belanja Strategis APBN</span>
+        </div>
+        <div class="glass-panel metric-tile">
+          <strong>12 Kuartal</strong>
+          <span>Skenario Krisis Bercabang</span>
         </div>
       </section>
 
-      <!-- RINGKASAN 5 MODUL -->
-      <section class="summary-grid" aria-label="Ringkasan Modul">
-        <a href="compass.html" class="glass-panel stat-card">
-          <div class="card-top">
-            <span class="step-tag">Modul 1</span>
-            <span id="status-compass" class="status-dot"></span>
-          </div>
-          <h3>Kompas Kebijakan</h3>
-          <p class="stat-value" id="dash-profile">Belum Diuji</p>
-          <p class="stat-sub" id="dash-profile-sub">Sumbu X: 0 | Sumbu Y: 0</p>
-        </a>
-
-        <a href="heatmap.html" class="glass-panel stat-card">
-          <div class="card-top">
-            <span class="step-tag">Modul 2</span>
-            <span id="status-heatmap" class="status-dot"></span>
-          </div>
-          <h3>Wilayah Domisili</h3>
-          <p class="stat-value" id="dash-region">Sulawesi Selatan</p>
-          <p class="stat-sub" id="dash-region-sub">UMP: Rp3.657.527 • Inflasi: 2,8%</p>
-        </a>
-
-        <a href="calculator.html" class="glass-panel stat-card">
-          <div class="card-top">
-            <span class="step-tag">Modul 3</span>
-            <span id="status-calculator" class="status-dot"></span>
-          </div>
-          <h3>Dampak Fiskal Pribadi</h3>
-          <p class="stat-value" id="dash-impact">Rp0 / bln</p>
-          <p class="stat-sub" id="dash-impact-sub">Belum ada simulasi pajak & belanja</p>
-        </a>
-
-        <a href="apbn.html" class="glass-panel stat-card">
-          <div class="card-top">
-            <span class="step-tag">Modul 4</span>
-            <span id="status-apbn" class="status-dot"></span>
-          </div>
-          <h3>Postur APBN</h3>
-          <p class="stat-value" id="dash-apbn">Seimbang (0%)</p>
-          <p class="stat-sub" id="dash-apbn-sub">Cadangan: 50 • Investor: 50</p>
-        </a>
-
-        <a href="crisis.html" class="glass-panel stat-card">
-          <div class="card-top">
-            <span class="step-tag">Modul 5</span>
-            <span id="status-crisis" class="status-dot"></span>
-          </div>
-          <h3>Ketahanan Krisis</h3>
-          <p class="stat-value" id="dash-crisis">Belum Dimainkan</p>
-          <p class="stat-sub" id="dash-crisis-sub">Rekor bertahan: 0 kuartal</p>
-        </a>
-      </section>
-
-      <!-- RAPOR EKOSISTEM TERPADU (EXECUTIVE BRIEF) -->
-      <section id="ecosystem-report" class="glass-panel report-panel">
-        <div class="report-header">
-          <div>
-            <span id="report-badge" class="badge">Rapor Kebijakan Terpadu</span>
-            <h2>Ringkasan Profil Ekonomi-Politik EkoPolis</h2>
-            <p id="report-timestamp" class="muted-text small-note">Disinkronkan otomatis dari sesi lokal browser</p>
-          </div>
-          <div class="report-actions no-print">
-            <button id="btn-copy-report" type="button" class="btn btn-ghost btn-sm">Salin Ringkasan</button>
-            <button id="btn-export-json" type="button" class="btn btn-ghost btn-sm">Unduh JSON</button>
-            <button id="btn-print-report" type="button" class="btn btn-primary btn-sm">Cetak / Simpan PDF</button>
-          </div>
+      <!-- 3. ALUR EKOSISTEM 5 MODUL -->
+      <section id="alur-ekosistem" class="home-section">
+        <div class="section-heading">
+          <span class="badge">Alur Terhubung (Connected Journey)</span>
+          <h2>Satu Data Mengalir Lintas 5 Modul</h2>
+          <p class="muted-text">
+            Setiap keputusan yang kamu simpan otomatis memengaruhi konteks, parameter, atau modal awal modul berikutnya.
+          </p>
         </div>
 
-        <div id="report-narrative" class="report-narrative"></div>
+        <div class="journey-grid">
+          <a href="compass.html" class="glass-panel journey-card" data-module="compass">
+            <div class="card-top">
+              <span class="journey-num">01</span>
+              <span class="status-dot" id="home-dot-compass"></span>
+            </div>
+            <h3>Kompas Kebijakan</h3>
+            <p class="muted-text small-note">
+              Jawab 20 kasus ekonomi-politik untuk memetakan kecenderunganmu pada bidang Kartesius intervensi vs pasar bebas.
+            </p>
+            <div class="journey-link-hint">
+              <span>Output → Cek konsistensi di APBN</span>
+              <strong>Buka →</strong>
+            </div>
+          </a>
 
-        <div id="report-highlights" class="report-highlights"></div>
+          <a href="heatmap.html" class="glass-panel journey-card" data-module="heatmap">
+            <div class="card-top">
+              <span class="journey-num">02</span>
+              <span class="status-dot" id="home-dot-heatmap"></span>
+            </div>
+            <h3>Peta Indikator Regional</h3>
+            <p class="muted-text small-note">
+              Eksplorasi peta SVG 29 provinsi (UMP, inflasi, pengangguran, pertumbuhan), bandingkan 2 daerah, dan pilih domisilimu.
+            </p>
+            <div class="journey-link-hint">
+              <span>Output → Acuan UMP & inflasi Fiskal</span>
+              <strong>Buka →</strong>
+            </div>
+          </a>
+
+          <a href="calculator.html" class="glass-panel journey-card" data-module="calculator">
+            <div class="card-top">
+              <span class="journey-num">03</span>
+              <span class="status-dot" id="home-dot-calculator"></span>
+            </div>
+            <h3>Kalkulator Fiskal Pribadi</h3>
+            <p class="muted-text small-note">
+              Simulasikan kenaikan PPN, tarif PPh 21 (9 PTKP), penyesuaian BBM, dan suku bunga KPR terhadap sisa kas bulananmu.
+            </p>
+            <div class="journey-link-hint">
+              <span>Output → Arsip 4 skenario & Rapor</span>
+              <strong>Buka →</strong>
+            </div>
+          </a>
+
+          <a href="apbn.html" class="glass-panel journey-card" data-module="apbn">
+            <div class="card-top">
+              <span class="journey-num">04</span>
+              <span class="status-dot" id="home-dot-apbn"></span>
+            </div>
+            <h3>Simulator Menteri Keuangan</h3>
+            <p class="muted-text small-note">
+              Atur 8 sektor belanja APBN Rp3.300 T, jaga batas defisit UU -3% PDB, dan pantau proporsinya via grafik donat real-time.
+            </p>
+            <div class="journey-link-hint">
+              <span>Output → 4 Modal Awal Game Krisis</span>
+              <strong>Buka →</strong>
+            </div>
+          </a>
+
+          <a href="crisis.html" class="glass-panel journey-card journey-card--wide" data-module="crisis">
+            <div class="card-top">
+              <span class="journey-num">05</span>
+              <span class="status-dot" id="home-dot-crisis"></span>
+            </div>
+            <h3>Game Simulasi Krisis Ekonomi (3 Tahun)</h3>
+            <p class="muted-text small-note">
+              Hadapi 24 kartu krisis bercabang—dari lonjakan suku bunga global, pajak karbon, serangan ransomware pembayaran, hingga tekanan tahun politik—berbekal modal langsung dari postur APBN yang kamu sahkan.
+            </p>
+            <div class="journey-link-hint">
+              <span>Output → Predikat Akhir & Rapor Ekosistem 5/5</span>
+              <strong>Mainkan →</strong>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. KEUNGGULAN PLATFORM -->
+      <section class="home-section">
+        <div class="section-heading">
+          <span class="badge">Dirancang untuk Eksplorasi</span>
+          <h2>Mengapa Mencoba EkoPolis?</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-panel feature-card">
+            <div class="feature-icon">🔗</div>
+            <h3>Sinkronisasi Mikro ke Makro</h3>
+            <p class="muted-text small-note">
+              Bukan sekadar kumpulan alat terpisah—keputusan di level individu, provinsi, dan negara saling terhubung otomatis.
+            </p>
+          </article>
+
+          <article class="glass-panel feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Visualisasi Interaktif Langsung</h3>
+            <p class="muted-text small-note">
+              Dilengkapi grafik Kartesius Canvas, peta koroplet SVG 29 provinsi, dan diagram donat Chart.js yang merespons seketika.
+            </p>
+          </article>
+
+          <article class="glass-panel feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Rapor Terpadu PDF & JSON</h3>
+            <p class="muted-text small-note">
+              Seluruh hasil simulasi dirangkum menjadi narasi kebijakan siap cetak (PDF), disalin ke clipboard, atau diunduh sebagai JSON.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 5. BANNER AJAKAN AKHIR -->
+      <section class="glass-panel home-cta-banner">
+        <div>
+          <h2>Siap Menguji Perspektif Ekonomi-Politikmu?</h2>
+          <p class="muted-text">
+            Mulai dari tes Kompas 3 menit atau langsung lompat ke modul mana pun yang ingin kamu eksplorasi.
+          </p>
+        </div>
+        <div class="action-row">
+          <a id="home-bottom-cta" href="compass.html" class="btn btn-primary btn-lg">Mulai Sekarang →</a>
+          <a href="dashboard.html" class="btn btn-ghost btn-lg">Ke Dashboard</a>
+        </div>
       </section>
     </main>
   </div>
 
   <script src="js/state.js"></script>
   <script src="js/layout.js"></script>
-  <script src="js/dashboard.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
