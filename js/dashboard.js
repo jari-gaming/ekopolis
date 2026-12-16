@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="highlight-box">
         <span class="step-tag">Hasil Simulasi Krisis</span>
         <strong>${state.crisisResult.statusAkhir}</strong>
-        <span class="muted-text small-note">Bertahan ${state.crisisResult.kuartalBertahan} / 8 Kuartal</span>
+        <span class="muted-text small-note">Bertahan ${state.crisisResult.kuartalBertahan} / 12 Kuartal</span>
       </div>
     `;
 
